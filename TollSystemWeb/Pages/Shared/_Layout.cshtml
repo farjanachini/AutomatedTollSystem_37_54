@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TollSystemWeb</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --baby-pink: #fce4ec;
+            --deep-pink: #f06292;
+            --soft-gray: #f5f5f5;
+            --border-black: #000000;
+        }
+
+        body {
+            background-color: var(--soft-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* হেডার কাস্টমাইজেশন: বোল্ড এবং প্যাডিং */
+        header {
+            background-color: var(--baby-pink) !important;
+            border-bottom: 2px solid var(--border-black) !important;
+            padding: 5px 0; /* হেডার প্যাডিং */
+        }
+
+        .navbar {
+            background-color: transparent !important;
+        }
+
+        .navbar-brand {
+            font-weight: 800 !important; /* এক্সট্রা বোল্ড */
+            font-size: 1.5rem;
+            color: var(--border-black) !important;
+        }
+
+        .nav-link {
+            color: var(--border-black) !important;
+            font-weight: 700 !important; /* বোল্ড নেভিগেশন লিংক */
+            padding: 10px 15px !important;
+        }
+
+        /* সাইডবার (Offcanvas) */
+        .offcanvas {
+            background-color: var(--soft-gray);
+            border-right: 2px solid var(--border-black) !important;
+            width: 280px !important;
+        }
+
+        .offcanvas-header {
+            background-color: var(--baby-pink);
+            border-bottom: 2px solid var(--border-black);
+            font-weight: bold;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 12px 20px;
+            color: var(--border-black);
+            text-decoration: none;
+            border-bottom: 1px solid #ddd;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+            .sidebar-link:hover {
+                background-color: var(--baby-pink);
+                padding-left: 30px;
+                color: var(--deep-pink);
+            }
+
+        /* মেইন কন্টেইনার */
+        .main-container {
+            background-color: #ffffff;
+            padding: 30px; /* কন্টেন্ট প্যাডিং বাড়ানো হয়েছে */
+            border: 2px solid var(--border-black);
+            border-radius: 8px;
+            margin-top: 25px;
+            min-height: 80vh;
+        }
+
+        /* ফুটার: গ্রে ব্যাকগ্রাউন্ড এবং কালো বর্ডার */
+        footer {
+            background-color: var(--baby-pink);
+            border-top: 2px solid var(--border-black) !important;
+            padding: 20px 0; /* ফুটার প্যাডিং */
+            margin-top: 50px;
+            font-weight: bold;
+            color: var(--border-black) !important;
+        }
+
+        .btn-toggle-sidebar {
+            background-color: var(--border-black);
+            color: white;
+            border: 2px solid var(--border-black);
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+            .btn-toggle-sidebar:hover {
+                background-color: var(--deep-pink);
+                border-color: var(--deep-pink);
+            }
+
+        /* লোগো বর্ডার */
+        .logo-img {
+            border: 2px solid var(--border-black);
+            padding: 2px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm">
+            <div class="container">
+                <button class="btn-toggle-sidebar" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidemap">
+                    <i class="bi bi-list"></i> MENU
+                </button>
+
+                <img src="https://img.freepik.com/premium-vector/toll-gate-icon_861234-992.jpg" alt="Logo" width="55" class="me-2 rounded-circle logo-img">
+                <a class="navbar-brand text-uppercase" asp-area="" asp-page="/Index">TollSystemWeb</a>
+
+                <button class="navbar-toggler border-dark" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-3">
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index">HOME</a></li>
+                        <li class="nav-item"><a class="nav-link" href="~/Admin/Index">ADMIN</a></li>
+                        <li class="nav-item"><a class="nav-link" href="~/TollRates">TOLL RATES</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Privacy">PRIVACY</a></li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSidemap">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold"><i class="bi bi-map"></i> QUICK NAVIGATION</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div class="list-group list-group-flush">
+                <a href="/Index" class="sidebar-link"><i class="bi bi-house-door"></i> Dashboard Home</a>
+                <a href="/Admin/Index" class="sidebar-link"><i class="bi bi-shield-lock"></i> Admin Panel</a>
+                <a href="/Admin/User_37_54" class="sidebar-link"><i class="bi bi-people"></i>----User Management</a>
+                <a href="/Admin/Vehicle_37_54" class="sidebar-link"><i class="bi bi-truck"></i>----Vehicle Records</a>
+                <a href="/Admin/Transaction_37_54" class="sidebar-link"><i class="bi bi-cash-stack"></i> ----Toll Transactions</a>
+                <a href="/Admin/Violation_37_54" class="sidebar-link"><i class="bi bi-exclamation-triangle"></i> ----Traffic Violations</a>
+                <a href="/TollRates" class="sidebar-link"><i class="bi bi-currency-dollar"></i> Rate Chart</a>
+                <a href="/Privacy" class="sidebar-link"><i class="bi bi-info-circle"></i> Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <main role="main" class="pb-3 main-container shadow">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <span class="h6 fw-bold text-uppercase">&copy; 2025 - TollSystemWeb - </span>
+            <a asp-area="" asp-page="/Privacy" class="text-decoration-none text-dark fw-bold border-bottom border-dark">PRIVACY POLICY</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

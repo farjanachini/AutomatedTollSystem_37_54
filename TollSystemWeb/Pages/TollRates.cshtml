@@ -1,0 +1,81 @@
+﻿@page
+@model TollSystemWeb.Pages.TollRatesModel
+@{
+    ViewData["Title"] = "Current Toll Rates";
+}
+
+<style>
+    /* এই পেজের জন্য স্পেশাল স্টাইল */
+    .toll-card {
+        border: 2px solid #000 !important; /* কালো বর্ডার */
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .toll-header {
+        background-color: #fce4ec !important; /* Baby Pink */
+        color: #000 !important;
+        border-bottom: 2px solid #000 !important;
+        padding: 20px;
+        font-weight: bold;
+    }
+
+    .toll-table thead {
+        background-color: #d3d3d3 !important; /* Gray */
+        color: #000;
+        border-bottom: 2px solid #000;
+    }
+
+    .toll-table tbody tr:hover {
+        background-color: #fce4ec; /* হোভার করলে পিঙ্ক হবে */
+    }
+
+    .rate-text {
+        color: #f06292; /* Deep Pink for Price */
+        font-weight: 800;
+    }
+
+    .toll-footer {
+        background-color: #f8f9fa; /* Light Gray */
+        border-top: 2px solid #000 !important;
+        color: #555;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card toll-card shadow">
+        <div class="card-header toll-header text-center">
+            <h2 class="fw-bold text-uppercase">🚗 Automated Toll System - Rate Chart</h2>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 toll-table">
+                <thead>
+                    <tr>
+                        <th class="ps-4 py-3">Vehicle Type</th>
+                        <th class="text-end pe-4 py-3">Toll Rate (BDT)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.TollRatesList)
+                    {
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td class="ps-4 py-3">
+                                <i class="bi bi-caret-right-fill text-secondary me-2"></i>
+                                <strong>@item.VehicleType</strong>
+                            </td>
+                            <td class="text-end pe-4 py-3 rate-text">
+                                ৳ @item.Rate
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer toll-footer text-center">
+            <i class="bi bi-info-circle-fill"></i> * Rates are subject to change as per government regulations.
+        </div>
+    </div>
+</div>

@@ -1,0 +1,161 @@
+﻿@page
+@model TollSystemWeb.Pages.Admin.IndexModel
+@inject ApplicationDbContext db
+@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    // --- User Logic ---
+    var TotalUsers = db.Users.Count();
+    var ActiveOwners = db.Users.Count(u => u.Vehicles.Any());
+
+    // --- Vehicle Logic ---
+    var TotalVehicles = db.Vehicles.Count();
+    var TotalVehiclesInDisplay = db.Vehicles.Where(a => a.DisplayOnHomePage).Count();
+    var TotalVehiclesNotInDisplay = TotalVehicles - TotalVehiclesInDisplay;
+
+    // --- Transaction Logic ---
+    var TotalTransactions = db.Transactions.Count();
+    var TotalRevenue = db.Transactions.Where(t => t.Status == "Success").Sum(t => t.Amount);
+
+    // --- Violation Logic ---
+    var TotalViolations = db.Violations.Count();
+    var UnpaidFines = db.Violations.Where(v => !v.IsPaid).Sum(v => v.FineAmount);
+}
+
+<div class="container mt-4">
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h3 class="mb-4 theme-text-deep fw-bold text-uppercase"><i class="bi bi-people-fill"></i> User Overview</h3>
+            <div class="d-flex flex-wrap justify-content-center">
+                <div class="stat-box m-2 shadow-sm pink-box">
+                    <div class="display-3 fw-bold">@TotalUsers</div>
+                    <div class="h5 text-uppercase fw-bold">Total Registered Users</div>
+                </div>
+
+                <div class="stat-box m-2 shadow-sm gray-box">
+                    <div class="display-3 fw-bold">@ActiveOwners</div>
+                    <div class="h5 text-uppercase fw-bold">Active Vehicle Owners</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="dash-divider" />
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h3 class="mb-4 theme-text-deep fw-bold text-uppercase"><i class="bi bi-truck"></i> Vehicle Overview</h3>
+            <div class="d-flex flex-wrap justify-content-center">
+                <div class="stat-box m-2 shadow-sm gray-box small-box">
+                    <div class="display-4 fw-bold">@TotalVehicles</div>
+                    <div class="small text-uppercase fw-bold">Total Vehicles</div>
+                </div>
+
+                <div class="stat-box m-2 shadow-sm pink-box small-box">
+                    <div class="display-4 fw-bold">@TotalVehiclesInDisplay</div>
+                    <div class="small text-uppercase fw-bold">Visible in App</div>
+                </div>
+
+                <div class="stat-box m-2 shadow-sm gray-box small-box">
+                    <div class="display-4 fw-bold">@TotalVehiclesNotInDisplay</div>
+                    <div class="small text-uppercase fw-bold">Hidden / Private</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="dash-divider" />
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h3 class="mb-4 theme-text-deep fw-bold text-uppercase"><i class="bi bi-cash-stack"></i> Transaction Overview</h3>
+            <div class="d-flex flex-wrap justify-content-center">
+                <div class="stat-box m-2 shadow-sm gray-box small-box">
+                    <div class="display-4 fw-bold">@TotalTransactions</div>
+                    <div class="small text-uppercase fw-bold">Total Transactions</div>
+                </div>
+
+                <div class="stat-box m-2 shadow-sm pink-box small-box highlight-border">
+                    <div class="display-4 fw-bold">৳@TotalRevenue.ToString("N0")</div>
+                    <div class="small text-uppercase fw-bold">Total Revenue (Success)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="dash-divider" />
+
+    <div class="row mb-5 pb-5">
+        <div class="col-12 text-center">
+            <h3 class="mb-4 theme-text-deep fw-bold text-uppercase"><i class="bi bi-exclamation-octagon-fill"></i> Violation Overview</h3>
+            <div class="d-flex flex-wrap justify-content-center">
+                <div class="stat-box m-2 shadow-sm pink-box small-box">
+                    <div class="display-4 fw-bold">@TotalViolations</div>
+                    <div class="small text-uppercase fw-bold">Total Violations</div>
+                </div>
+
+                <div class="stat-box m-2 shadow-sm gray-box small-box highlight-border">
+                    <div class="display-4 fw-bold">৳@UnpaidFines.ToString("N0")</div>
+                    <div class="small text-uppercase fw-bold">Total Unpaid Fines</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    :root {
+        --baby-pink: #fce4ec;
+        --deep-pink: #f06292;
+        --admin-gray: #d3d3d3;
+        --border-black: #000000;
+    }
+
+    .theme-text-deep {
+        color: var(--deep-pink);
+    }
+
+    .stat-box {
+        min-width: 250px;
+        padding: 2rem;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        border: 2px solid var(--border-black);
+        color: var(--border-black);
+    }
+
+    .small-box {
+        min-width: 200px;
+        padding: 1.5rem;
+    }
+
+    .pink-box {
+        background-color: var(--baby-pink);
+    }
+
+    .gray-box {
+        background-color: var(--admin-gray);
+    }
+
+    .highlight-border {
+        border-width: 3px;
+    }
+
+    .stat-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2) !important;
+        border-color: var(--deep-pink);
+    }
+
+    .dash-divider {
+        border-top: 2px solid var(--border-black);
+        opacity: 1;
+        margin: 3rem 0;
+    }
+
+    .display-3, .display-4 {
+        font-family: 'Segoe UI Black', sans-serif;
+    }
+</style>

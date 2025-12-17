@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TollSystemWeb Admin</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TollSystemWeb.styles.css" asp-append-version="true" />
+
+    <style>
+        /* কালার প্যালেট এবং বডি */
+        :root {
+            --admin-gray: #d3d3d3; /* ধূসর হেডার-ফুটার */
+            --light-gray: #f4f4f4; /* হালকা ধূসর বডি */
+            --border-black: #000000;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* হেডার কাস্টমাইজেশন: বোল্ড এবং স্পেসিং */
+        header {
+            background-color: var(--admin-gray) !important;
+            border-bottom: 2px solid var(--border-black) !important;
+            padding: 8px 0; /* হেডার প্যাডিং বাড়ানো হয়েছে */
+        }
+
+        .navbar {
+            background-color: transparent !important;
+        }
+
+        .navbar-brand {
+            font-weight: 800 !important; /* এক্সট্রা বোল্ড */
+            font-size: 1.6rem;
+            color: var(--border-black) !important;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: var(--border-black) !important;
+            font-weight: 700 !important; /* বোল্ড নেভিগেশন লিংক */
+            padding: 10px 15px !important;
+            transition: 0.3s;
+        }
+
+            .nav-link:hover {
+                color: #555 !important;
+                text-decoration: underline;
+            }
+
+        /* মেইন কন্টেন্ট এরিয়া: কালো বর্ডার এবং প্যাডিং */
+        .container-main {
+            border: 2px solid var(--border-black);
+            background-color: white;
+            padding: 30px; /* ভেতরের জায়গা বাড়ানো হয়েছে */
+            margin-top: 25px;
+            border-radius: 8px;
+            min-height: 80vh;
+        }
+
+        /* ফুটার কাস্টমাইজেশন */
+        footer {
+            background-color: var(--admin-gray) !important;
+            border-top: 2px solid var(--border-black) !important;
+            color: var(--border-black) !important;
+            padding: 20px 0;
+            font-weight: bold;
+            margin-top: 50px;
+        }
+
+        /* লোগো এবং বাটন স্টাইল */
+        .header-logo {
+            border: 2px solid var(--border-black);
+            background: white;
+            padding: 2px;
+        }
+
+        .btn-admin-toggle {
+            background-color: var(--border-black);
+            color: white;
+            border: 2px solid var(--border-black);
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm">
+            <div class="container">
+                <img src="https://img.freepik.com/free-vector/business-user-cog_78370-7040.jpg?semt=ais_hybrid&w=740&q=80"
+                     alt="Logo" width="60" class="header-logo rounded-circle me-3">
+
+                <h1><a class="navbar-brand" asp-area="" asp-page="/Index">Admin Pannel</a></h1>
+
+                <button class="navbar-toggler border-dark" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Index">HOME</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/Admin/User_37_54">USER</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/Admin/Vehicle_37_54">VEHICLES</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/Admin/Transaction_37_54">TRANSACTIONS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/Admin/Violation_37_54">VIOLATION</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Privacy">PRIVACY</a>
+                        </li>
+                    </ul>
+                    <div class="fw-bold border-start border-dark ps-3">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container container-main shadow">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <span class="text-uppercase">&copy; 2025 - TollSystemWeb Admin Panel - </span>
+            <a asp-area="" asp-page="/Privacy" style="color: black; font-weight: 900; text-decoration: underline;">PRIVACY</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

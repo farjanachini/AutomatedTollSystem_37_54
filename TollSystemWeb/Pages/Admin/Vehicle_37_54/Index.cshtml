@@ -1,0 +1,87 @@
+﻿@page
+@model TollSystemWeb.Pages.Admin.Vehicle_37_54.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Vehicle[0].LicensePlate)
+            </th>
+            <th>
+                Vehicle Type
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Vehicle[0].DriverName)
+            </th>
+            <th>
+                Banner
+            </th>
+            <th>
+                Display
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Vehicle[0].ETCTagID)
+            </th>
+            
+            <th>
+                @Html.DisplayNameFor(model => model.Vehicle[0].Balance)
+            </th>
+            <th>
+                Description
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Vehicle) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.LicensePlate)
+            </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.VehicleType)
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DriverName)
+            </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.BannerImgURL))
+                    {
+                        <img src="@item.BannerImgURL" alt="Vehicle Image"
+                             style="width:100px; height:auto; border-radius:8px; border: 1px solid #ddd; padding: 5px;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No Image</span>
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DisplayOnHomePage)
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ETCTagID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Balance)
+            </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

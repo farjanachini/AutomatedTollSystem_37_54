@@ -1,0 +1,73 @@
+﻿@page
+@model TollSystemWeb.Pages.Admin.Violation_37_54.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Violation[0].ViolationType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Violation[0].IncidentDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Violation[0].FineAmount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Violation[0].IsPaid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Violation[0].EvidenceImageURL)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Violation[0].VehicleId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Violation) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ViolationType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IncidentDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FineAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsPaid)
+            </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.EvidenceImageURL))
+                    {
+                        <img src="@item.EvidenceImageURL" alt="Violation Evidence" style="width:100px; height:auto; border-radius:5px;" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VehicleId)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

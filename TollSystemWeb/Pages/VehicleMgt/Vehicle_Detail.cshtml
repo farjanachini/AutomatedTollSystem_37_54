@@ -1,0 +1,16 @@
+﻿@page
+@model TollSystemWeb.Pages.Vehicle_DetailsModel
+@{
+    ViewData["Title"] = "Vehicle Details";
+}
+
+<div class="card h-100 shadow-sm">
+    <img class="card-img-top" height="450" src="@Model.Vehicle?.BannerImgURL" alt="Vehicle image" style="object-fit: cover;" width="100">
+    <div class="card-body">
+        <div class="fw-bold text-primary">
+            @Model.Vehicle?.LicensePlate, @Model.Vehicle?.DriverName
+        </div>
+        <h4 class="card-title">@Model.Vehicle?.VehicleType</h4>
+        <p class="card-text text-muted">@Model.Vehicle?.Description</p>
+    </div>
+</div>
